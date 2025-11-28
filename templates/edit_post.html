@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Post</h2>
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-2">
+    <input name="title" class="form-control" value="{{ post.title }}" required>
+  </div>
+  <div class="mb-2">
+    <textarea name="body" class="form-control" rows="6" required>{{ post.body }}</textarea>
+  </div>
+
+  {% if post.image_filename %}
+    <div class="mb-2">
+      <p>Current image:</p>
+      <img src="{{ url_for('static', filename='pics/' + post.image_filename) }}" class="post-image mb-2">
+      <div>
+        <label><input type="checkbox" name="replace_image" value="remove"> Remove current image</label>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="mb-2">
+    <label>Upload new image (optional — replaces old one)</label>
+    <input type="file" name="image" accept="image/*" class="form-control">
+  </div>
+
+  <button class="btn btn-primary">Save changes</button>
+</form>
+{% endblock %}

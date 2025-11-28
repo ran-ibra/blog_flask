@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>All Posts</h1>
+{% for p in posts %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title"><a href="{{ url_for('view_post', post_id=p.id) }}">{{ p.title }}</a></h5>
+      <p class="card-text">{{ p.body[:150] }}{% if p.body|length > 150 %}...{% endif %}</p>
+      {% if p.image_filename %}
+        <img src="{{ url_for('static', filename='pics/' + p.image_filename) }}" class="post-image mb-2" alt="post image">
+      {% endif %}
+      <p class="text-muted">By {{ p.owner.username }} on {{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+      {% if session.user_id and session.user_id == p.user_id %}
+        <a href="{{ url_for('edit_post', post_id=p.id) }}" class="btn btn-sm btn-primary">Edit</a>
+        <form method="post" action="{{ url_for('delete_post', post_id=p.id) }}" style="display:inline" onsubmit="return confirm('Delete this post?');">
+          <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+{% else %}
+  <p>No posts yet.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create Post</h2>
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-2">
+    <input name="title" class="form-control" placeholder="Title" required>
+  </div>
+  <div class="mb-2">
+    <textarea name="body" class="form-control" rows="6" placeholder="Write your post..." required></textarea>
+  </div>
+  <div class="mb-2">
+    <label>Image (optional)</label>
+    <input type="file" name="image" accept="image/*" class="form-control">
+  </div>
+  <button class="btn btn-success">Create</button>
+</form>
+{% endblock %}

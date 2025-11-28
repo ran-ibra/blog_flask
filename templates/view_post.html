@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ post.title }}</h2>
+<p class="text-muted">By {{ post.owner.username }} - {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+{% if post.image_filename %}
+  <img src="{{ url_for('static', filename='pics/' + post.image_filename) }}" class="post-image mb-3">
+{% endif %}
+<div>{{ post.body|nl2br }}</div>
+
+{% if session.user_id and session.user_id == post.user_id %}
+  <a href="{{ url_for('edit_post', post_id=post.id) }}" class="btn btn-primary mt-3">Edit</a>
+  <form method="post" action="{{ url_for('delete_post', post_id=post.id) }}" style="display:inline" onsubmit="return confirm('Delete this post?');">
+    <button type="submit" class="btn btn-danger mt-3">Delete</button>
+  </form>
+{% endif %}
+{% endblock %}
